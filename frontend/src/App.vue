@@ -25,7 +25,7 @@
       <div
         class="tw-relative tw-m-auto tw-flex tw-h-full tw-max-w-6xl tw-items-center tw-justify-center tw-px-4"
       >
-        <router-link :to="{ name: 'home' }">
+        <router-link class="tw-no-underline" :to="{ name: 'home' }">
           <Logo type="timeful" />
         </router-link>
         <v-expand-x-transition>
@@ -36,15 +36,6 @@
             Supporter
           </span>
         </v-expand-x-transition>
-        <v-expand-x-transition>
-          <span
-            v-if="selfHostedMode"
-            class="tw-ml-2 tw-cursor-default tw-rounded-md tw-bg-magenta tw-px-2 tw-py-1 tw-text-sm tw-font-semibold tw-text-white tw-opacity-80"
-          >
-            Self-Hosted
-          </span>
-        </v-expand-x-transition>
-
         <v-spacer />
 
         <v-btn
