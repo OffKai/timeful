@@ -6,7 +6,7 @@
       <!-- Header -->
       <div class="tw-mb-16 sm:tw-mb-28">
         <div class="tw-flex tw-items-center tw-pt-5">
-          <Logo type="timeful" />
+          <Logo />
 
           <v-spacer />
 
