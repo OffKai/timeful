@@ -55,16 +55,16 @@ export default {
 <style scoped>
 /* Glowing ring for users who paid for Timeful back when it had a paid tier */
 .supporter-glow {
-  box-shadow: 0 0 0 calc(var(--glow-size) / 2) #29bc68,
-    0 0 var(--glow-size) var(--glow-size) rgba(41, 188, 104, 0.5);
+  box-shadow: 0 0 0 calc(var(--glow-size) / 2) theme("colors.sakura"),
+    0 0 var(--glow-size) var(--glow-size) rgba(239, 93, 126, 0.5);
   animation: supporter-glow-pulse 2.5s ease-in-out infinite;
 }
 
 @keyframes supporter-glow-pulse {
   50% {
-    box-shadow: 0 0 0 calc(var(--glow-size) / 2) #29bc68,
+    box-shadow: 0 0 0 calc(var(--glow-size) / 2) theme("colors.sakura"),
       0 0 calc(var(--glow-size) * 1.75) calc(var(--glow-size) * 1.25)
-        rgba(41, 188, 104, 0.35);
+        rgba(239, 93, 126, 0.35);
   }
 }
 

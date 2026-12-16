@@ -107,7 +107,7 @@
           </div>
         </div>
         <div class="tw-relative tw-w-full">
-          <!-- Green background -->
+          <!-- OffKai background -->
           <div
             class="tw-absolute -tw-bottom-12 tw-left-1/2 tw-h-[85%] tw-w-screen -tw-translate-x-1/2 tw-bg-green sm:-tw-bottom-20"
           ></div>

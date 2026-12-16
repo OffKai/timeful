@@ -432,8 +432,8 @@
                                   class="tw-h-full tw-w-full tw-border-2"
                                   :class="
                                     timeBlock.type === 'available'
-                                      ? 'overlay-avail-shadow-green tw-border-[#00994CB3] tw-bg-[#00994C66]'
-                                      : 'overlay-avail-shadow-yellow tw-border-[#997700CC] tw-bg-[#FFE8B8B3]'
+                                      ? 'overlay-avail-shadow-green tw-border-stem/70 tw-bg-stem/40'
+                                      : 'overlay-avail-shadow-yellow tw-border-dark-yellow/80 tw-bg-yellow/70'
                                   "
                                 ></div>
                               </div>
@@ -1001,6 +1001,7 @@
 </style>
 
 <script>
+import { theme } from "../../../tailwind.config"
 import {
   timeNumToTimeText,
   dateCompare,
@@ -1070,6 +1071,8 @@ import CalendarEventBlock from "./CalendarEventBlock.vue" // Added import
 import SpecificTimesInstructions from "./SpecificTimesInstructions.vue"
 dayjs.extend(utcPlugin)
 dayjs.extend(timezonePlugin)
+
+const { stem, sakura } = theme.colors
 
 export default {
   name: "ScheduleOverlap",
@@ -3064,8 +3067,8 @@ export default {
       }
 
       // Change default red:
-      if (classStyle.style.backgroundColor === "#E523230D") {
-        classStyle.style.backgroundColor = "#E5232333"
+      if (classStyle.style.backgroundColor === sakura + "0D") {
+        classStyle.style.backgroundColor = sakura + "33"
       }
 
       return classStyle
@@ -3092,7 +3095,7 @@ export default {
         this.state === this.states.SET_SPECIFIC_TIMES
       ) {
         // Set default background color to red (unavailable)
-        s.backgroundColor = "#E523230D"
+        s.backgroundColor = sakura + "0D"
 
         // Show only current user availability
         const inDragRange = this.inDragRange(row, col)
@@ -3103,7 +3106,7 @@ export default {
               c += "tw-bg-white "
             } else {
               if (this.availabilityType === availabilityTypes.AVAILABLE) {
-                s.backgroundColor = "#00994C77"
+                s.backgroundColor = stem + "77"
               } else if (
                 this.availabilityType === availabilityTypes.IF_NEEDED
               ) {
@@ -3126,7 +3129,7 @@ export default {
             }
           } else {
             if (this.availability.has(date.getTime())) {
-              s.backgroundColor = "#00994C77"
+              s.backgroundColor = stem + "77"
             } else if (this.ifNeeded.has(date.getTime())) {
               c += "tw-bg-yellow "
             }
@@ -3141,10 +3144,10 @@ export default {
           if (this.parsedResponses[respondent]?.ifNeeded?.has(date.getTime())) {
             c += "tw-bg-yellow "
           } else {
-            s.backgroundColor = "#00994C77"
+            s.backgroundColor = stem + "77"
           }
         } else {
-          s.backgroundColor = "#E523230D"
+          s.backgroundColor = sakura + "0D"
         }
         return { class: c, style: s }
       }
@@ -3196,11 +3199,9 @@ export default {
             // Only set timeslot to green for the times that most people are available
             if (totalRespondents === 1 || this.overlayAvailability) {
               // Make single responses less saturated
-              const green = "#00994C88"
-              s.backgroundColor = green
+              s.backgroundColor = stem + "88"
             } else {
-              const green = "#00994C"
-              s.backgroundColor = green
+              s.backgroundColor = stem
             }
           }
         } else if (this.defaultState === this.states.HEATMAP) {
@@ -3217,13 +3218,11 @@ export default {
               ) {
                 c += "tw-bg-yellow "
               } else {
-                const green = "#00994C88"
-                s.backgroundColor = green
+                s.backgroundColor = stem + "88"
               }
             } else {
               // Determine color of timeslot based on number of people available
               const frac = numRespondents / max
-              const green = "#00994C"
               let alpha
               if (!this.overlayAvailability) {
                 alpha = Math.floor(frac * (255 - 30))
@@ -3248,11 +3247,10 @@ export default {
                   .padStart(2, "0")
               }
 
-              s.backgroundColor = green + alpha
+              s.backgroundColor = stem + alpha
             }
           } else if (totalRespondents === 1) {
-            const red = "#E523230D"
-            s.backgroundColor = red
+            s.backgroundColor = sakura + "0D"
           }
         }
       }
@@ -3286,14 +3284,9 @@ export default {
       }
 
       // Change default red:
-      if (classStyle.style.backgroundColor === "#E523230D") {
-        classStyle.style.backgroundColor = "#E523233B"
+      if (classStyle.style.backgroundColor === sakura + "0D") {
+        classStyle.style.backgroundColor = sakura + "3B"
       }
-
-      // Change edit green
-      // if (classStyle.style.backgroundColor === "#00994C88") {
-      //   classStyle.style.backgroundColor = "#29BC6880"
-      // }
 
       // Border style
       if (

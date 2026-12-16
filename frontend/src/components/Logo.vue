@@ -36,7 +36,7 @@ export default {
     src() {
       switch (this.type) {
         case "timeful":
-          return require("@/assets/timeful_logo_with_text.png")
+          return require("@/assets/timeful_logo_with_text.svg")
         case "betterwhen2meet":
           return require("@/assets/april_fools_logo.png")
         case "aprilfools":
