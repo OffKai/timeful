@@ -1,7 +1,6 @@
 name: Publish Docker Images
 
 on:
-  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -11,7 +10,7 @@ permissions:
 
 concurrency:
   group: docker-publish-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 env:
   REGISTRY: registry.offkai.tech
@@ -26,17 +25,7 @@ jobs:
   test:
     uses: ./.github/workflows/frontend-ci.yml
 
-  verify-images:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/build-images
-
   publish:
-    if: github.event_name != 'pull_request'
     needs: test
     environment: zot
     runs-on: ubuntu-latest
