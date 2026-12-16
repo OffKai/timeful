@@ -2,6 +2,11 @@ name: Build Timeful images
 
 on:
   workflow_call:
+    secrets:
+      ZOT_USERNAME:
+        required: false
+      ZOT_PASSWORD:
+        required: false
     inputs:
       push:
         type: boolean
