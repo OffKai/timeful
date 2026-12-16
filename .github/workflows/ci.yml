@@ -10,22 +10,9 @@ concurrency:
   group: timeful-ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  BACKEND_IMAGE: registry.offkai.tech/schej/schej-backend
-  FRONTEND_IMAGE: registry.offkai.tech/schej/schej-frontend
-  VUE_APP_POSTHOG_API_KEY: ${{ vars.VUE_APP_POSTHOG_API_KEY }}
-  VUE_APP_GOOGLE_CLIENT_ID: ${{ vars.VUE_APP_GOOGLE_CLIENT_ID || '557345048613-ti2aq7iaoim7vf237h6vl2bjttfjuvvg.apps.googleusercontent.com' }}
-  VUE_APP_OUTLOOK_CLIENT_ID: ${{ vars.VUE_APP_OUTLOOK_CLIENT_ID }}
-  VUE_APP_MICROSOFT_CLIENT_ID: ${{ vars.VUE_APP_MICROSOFT_CLIENT_ID }}
-
 jobs:
   test:
     uses: ./.github/workflows/frontend-ci.yml
 
   verify-images:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/build-images
+    uses: ./.github/workflows/build-images.yml

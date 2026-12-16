@@ -12,41 +12,12 @@ concurrency:
   group: docker-publish-${{ github.ref }}
   cancel-in-progress: false
 
-env:
-  REGISTRY: registry.offkai.tech
-  BACKEND_IMAGE: registry.offkai.tech/schej/schej-backend
-  FRONTEND_IMAGE: registry.offkai.tech/schej/schej-frontend
-  VUE_APP_POSTHOG_API_KEY: ${{ vars.VUE_APP_POSTHOG_API_KEY }}
-  VUE_APP_GOOGLE_CLIENT_ID: ${{ vars.VUE_APP_GOOGLE_CLIENT_ID || '557345048613-ti2aq7iaoim7vf237h6vl2bjttfjuvvg.apps.googleusercontent.com' }}
-  VUE_APP_OUTLOOK_CLIENT_ID: ${{ vars.VUE_APP_OUTLOOK_CLIENT_ID }}
-  VUE_APP_MICROSOFT_CLIENT_ID: ${{ vars.VUE_APP_MICROSOFT_CLIENT_ID }}
-
 jobs:
   test:
     uses: ./.github/workflows/frontend-ci.yml
 
   publish:
     needs: test
-    environment: zot
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Log in to Zot registry
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ secrets.ZOT_USERNAME }}
-          password: ${{ secrets.ZOT_PASSWORD }}
-
-      - uses: ./.github/actions/build-images
-        with:
-          push: 'true'
-
-      - name: Update latest after both images are published
-        run: |
-          for image in "$BACKEND_IMAGE" "$FRONTEND_IMAGE"; do
-            docker buildx imagetools create -t "$image:latest" "$image:$GITHUB_SHA"
-          done
+    uses: ./.github/workflows/build-images.yml
+    with:
+      push: true
