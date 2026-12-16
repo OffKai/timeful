@@ -4,19 +4,19 @@
     :class="unsaved ? 'tw-border-light-green' : 'tw-border-gray'"
   >
     <div
-      class="tw-h-full tw-w-full tw-overflow-hidden tw-text-ellipsis tw-p-1 tw-text-xs"
+      class="tw-h-full tw-w-full tw-overflow-hidden tw-text-ellipsis tw-p-1 tw-text-xs tw-text-black"
       :style="{ backgroundColor: backgroundColor }"
     >
       <div v-if="!titleOnly">
-        <div class="ph-no-capture tw-font-medium" :class="fontColor">
+        <div class="ph-no-capture tw-font-medium">
           {{ signUpBlock.name }}
         </div>
-        <div class="ph-no-capture tw-font-medium" :class="fontColor">
+        <div class="ph-no-capture tw-font-medium">
           ({{ numberResponses }}/{{ signUpBlock.capacity }})
         </div>
       </div>
       <div v-else>
-        <div class="tw-text-xs tw-italic" :class="fontColor">
+        <div class="tw-text-xs tw-italic">
           {{ title }}
         </div>
       </div>
@@ -25,6 +25,8 @@
 </template>
 
 <script>
+import { theme } from "../../../tailwind.config"
+
 export default {
   name: "SignUpCalendarBlock",
 
@@ -46,7 +48,6 @@ export default {
     backgroundColor() {
       const capacity = this.signUpBlock ? this.signUpBlock.capacity : 1
       const frac = this.numberResponses / capacity
-      const green = "#00994C"
       let alpha = Math.floor(frac * (255 - 30))
         .toString(16)
         .toUpperCase()
@@ -55,12 +56,7 @@ export default {
       if (frac == 1) {
         alpha = "FF"
       }
-      return `${green}${alpha}`
-    },
-    fontColor() {
-      return this.numberResponses == this.signUpBlock?.capacity && !this.unsaved
-        ? "tw-text-white"
-        : "tw-text-dark-gray"
+      return `${theme.colors.stem}${alpha}`
     },
   },
 

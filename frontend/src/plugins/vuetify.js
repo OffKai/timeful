@@ -8,7 +8,12 @@ export default new Vuetify({
   theme: {
     themes: {
       light: {
-        primary: tailwind.theme.colors.green,
+        primary: tailwind.theme.colors.primary,
+        secondary: tailwind.theme.colors.magenta,
+        accent: tailwind.theme.colors.sakura,
+        success: tailwind.theme.colors["dark-stem"],
+        info: tailwind.theme.colors.blue,
+        warning: tailwind.theme.colors.orange,
         error: tailwind.theme.colors.red,
       },
     },

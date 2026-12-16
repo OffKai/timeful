@@ -1,58 +1,19 @@
 <template>
-  <v-img
-    :alt="alt"
-    class="shrink tw-cursor-pointer"
-    contain
-    :src="src"
-    transition="fade-transition"
-    :width="width"
-  />
+  <span
+    class="tw-inline-flex tw-items-center tw-gap-1 tw-align-middle tw-font-bold tw-leading-none tw-tracking-tight tw-text-primary"
+    :class="large ? 'tw-text-4xl' : 'tw-text-xl sm:tw-text-2xl'"
+  >
+    <img src="/blossom.svg" alt="" class="tw-size-[1.1em]" />
+    timeful
+  </span>
 </template>
 
 <script>
-import { isPhone } from "@/utils"
-
 export default {
   name: "Logo",
 
   props: {
-    type: {
-      type: "timeful" | "betterwhen2meet" | "aprilfools",
-      default: "timeful",
-    },
-  },
-
-  computed: {
-    isPhone() {
-      return isPhone(this.$vuetify)
-    },
-    alt() {
-      if (this.type === "betterwhen2meet") {
-        return "Betterwhen2meet Logo"
-      }
-
-      return "Timeful Logo"
-    },
-    src() {
-      switch (this.type) {
-        case "timeful":
-          return require("@/assets/timeful_logo_with_text.png")
-        case "betterwhen2meet":
-          return require("@/assets/april_fools_logo.png")
-        case "aprilfools":
-          return require("@/assets/april_fools_logo.png")
-      }
-    },
-    width() {
-      switch (this.type) {
-        case "timeful":
-          return this.isPhone ? 90 : 110
-        case "betterwhen2meet":
-          return this.isPhone ? 200 : 300
-        case "aprilfools":
-          return this.isPhone ? 200 : 300
-      }
-    },
+    large: Boolean,
   },
 }
 </script>

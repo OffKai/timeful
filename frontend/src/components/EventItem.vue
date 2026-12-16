@@ -19,7 +19,7 @@
             'tw-bg-off-white': !isOwner,
           }"
         >
-          <v-icon :color="isOwner ? 'green' : 'grey'">{{
+          <v-icon :color="isOwner ? 'primary' : 'grey'">{{
             isGroup
               ? "mdi-account-group"
               : isDow
