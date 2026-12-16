@@ -3,7 +3,7 @@ name: Publish Docker Images
 on:
   push:
     branches:
-      - selfhosted
+      - main
   workflow_dispatch:
 
 concurrency:
@@ -17,6 +17,7 @@ env:
 
 jobs:
   publish:
+    environment: zot
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
