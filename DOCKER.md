@@ -214,12 +214,14 @@ To use an external MongoDB instance:
 
 ### OffKai production releases
 
-The main branch publish workflow can dispatch `deploy-timeful.yml` in
+The main branch publish workflow can dispatch `deploy-app.yml` in
 `OffKai/proxmox-infrastructure` after both Zot uploads succeed. It sends
-`commit_sha`, `backend_digest` and `frontend_digest`. The dispatch job exits
+`target=timeful-production`, `commit_sha` and a JSON `digests` map keyed by
+`backend` and `frontend`. The dispatch job exits
 when GitHub accepts the request. Check the source commit for
-`deploy/manifest` (infrastructure commit) and `deploy/production` (Argo CD health).
+`deploy/timeful-production/manifest` (infrastructure commit) and `deploy/timeful-production/rollout` (Argo CD health).
 
+Match the GitHub App bot login to the infrastructure release catalog.
 Install a dedicated GitHub App on the infrastructure repository only, with
 Actions write access. This permission can trigger other workflows too.
 Restrict the Timeful `production` environment to main and set its
