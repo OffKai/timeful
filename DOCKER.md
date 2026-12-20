@@ -214,19 +214,18 @@ To use an external MongoDB instance:
 
 ### OffKai production releases
 
-The main branch publish workflow can dispatch `deploy-app.yml` in
-`OffKai/proxmox-infrastructure` after both Zot uploads succeed. It sends
-`target=timeful-production`, `commit_sha` and a JSON `digests` map keyed by
-`backend` and `frontend`. The dispatch job exits
-when GitHub accepts the request. Check the source commit for
-`deploy/timeful-production/manifest` (infrastructure commit) and `deploy/timeful-production/rollout` (Argo CD health).
+After publishing both images on main, Timeful can dispatch `deploy-app.yml`
+in OffKai/proxmox-infrastructure with the source SHA and both image digests.
+The job exits when GitHub accepts the request. Check `deploy/schej/manifest`
+on the source commit for the Git update and Argo CD for rollout health.
 
-Match the GitHub App bot login to the infrastructure release catalog.
-Install a dedicated GitHub App on the infrastructure repository only, with
-Actions write access. This permission can trigger other workflows too.
-Restrict the Timeful `production` environment to main and set its
-`DEPLOY_APP_ID` variable and `DEPLOY_APP_PRIVATE_KEY` secret. After configuring
-the receiver and notifications per the infrastructure runbook, set the
-**repository** variable `TIMEFUL_CD_ENABLED=true`. Run Publish Docker Images
-on main to deploy the current head. Unset the variable to pause future
-requests while keeping image publication enabled.
+Install a dedicated GitHub App with Actions write on the infrastructure repo
+only. This permission can trigger other workflows too. Match its bot login
+to the receiver allowlist. Restrict both production environments to main.
+
+- In infrastructure, allow the workflow to push main and set production
+  secret `SOURCE_STATUS_TOKEN` with Contents read and Commit statuses write
+  on OffKai/timeful.
+- In Timeful production, set variable `DEPLOY_APP_ID` and secret
+  `DEPLOY_APP_PRIVATE_KEY`. Once the receiver is on main, set the Timeful
+  repository variable `TIMEFUL_CD_ENABLED=true`. Unset it to pause dispatch.

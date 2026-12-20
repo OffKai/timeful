@@ -51,6 +51,7 @@ jobs:
           for digest in "$BACKEND" "$FRONTEND"; do
             [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
           done
-          digests=$(jq -cn --arg backend "$BACKEND" --arg frontend "$FRONTEND" '{backend: $backend, frontend: $frontend}')
+          images="registry.offkai.tech/schej/schej-backend@$BACKEND
+          registry.offkai.tech/schej/schej-frontend@$FRONTEND"
           gh workflow run deploy-app.yml --repo OffKai/proxmox-infrastructure --ref main \
-            -f target=timeful-production -f commit_sha="$GITHUB_SHA" -f digests="$digests"
+            -f app=schej -f commit_sha="$GITHUB_SHA" -f images="$images"
