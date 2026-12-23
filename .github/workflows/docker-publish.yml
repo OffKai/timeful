@@ -24,3 +24,35 @@ jobs:
     secrets:
       ZOT_USERNAME: ${{ secrets.ZOT_USERNAME }}
       ZOT_PASSWORD: ${{ secrets.ZOT_PASSWORD }}
+
+  deploy:
+    needs: publish
+    if: github.ref == 'refs/heads/main' && vars.TIMEFUL_CD_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Mint infrastructure dispatch token
+        id: dispatch
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DEPLOY_APP_CLIENT_ID }}
+          owner: OffKai
+          repositories: proxmox-infrastructure
+          permission-actions: write
+
+      - name: Request deployment
+        env:
+          GH_TOKEN: ${{ steps.dispatch.outputs.token }}
+          SOURCE_TOKEN: ${{ github.token }}
+        run: |
+          head=$(GH_TOKEN="$SOURCE_TOKEN" gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "Skipping superseded build"
+            exit 0
+          fi
+          gh workflow run deploy-app.yml --repo OffKai/proxmox-infrastructure --ref main \
+            -f app=schej -f version="$GITHUB_SHA"
+          echo "[Deployment runs](https://github.com/OffKai/proxmox-infrastructure/actions/workflows/deploy-app.yml)" >> "$GITHUB_STEP_SUMMARY"

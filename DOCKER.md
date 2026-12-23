@@ -211,3 +211,30 @@ To use an external MongoDB instance:
                    │  :27017  │
                    └──────────┘
 ```
+
+### OffKai production releases
+
+After publishing both images, the current main build sends `app=schej` and
+`version=<full commit SHA>` to the infrastructure workflow. The job finishes
+when GitHub accepts the request. Follow the job summary link for the manifest
+update and check Argo CD for rollout health.
+
+1. Create one private, organization-owned deployment GitHub App with Actions
+   write and install it on OffKai/proxmox-infrastructure. Anyone who can edit a
+   trusted workflow can act as the app and trigger other infrastructure
+   workflows.
+2. Add a workload federation policy to the App for repository
+   OffKai/timeful, workflow `.github/workflows/docker-publish.yml`, branch
+   `main`, events `push` and `workflow_dispatch`, and environment
+   `production`. Store the App's client ID as the Timeful repository variable
+   `DEPLOY_APP_CLIENT_ID`. No private key secret is needed. Each additional
+   publishing workflow needs its own policy (up to 10 per App).
+3. Restrict both production environments to main. In infrastructure, allow
+   workflow pushes to main. Deployment targets are any directory under
+   `k8s/apps` with a Kustomization that sets images.
+4. Once the receiver is on main, set the Timeful repository variable
+   `TIMEFUL_CD_ENABLED=true`. Unset it to pause future requests.
+
+Rollback by reverting the infrastructure release commit after pausing dispatch.
+Keep the SHA tags in Zot. Replacing a tag changes what a future pull retrieves
+and rerunning the same SHA does not trigger a new rollout.
