@@ -42,16 +42,10 @@ jobs:
           repositories: proxmox-infrastructure
           permission-actions: write
 
-      - name: Request deployment of the published pair
+      - name: Request deployment
         env:
           GH_TOKEN: ${{ steps.dispatch.outputs.token }}
-          BACKEND: ${{ needs.publish.outputs.backend_digest }}
-          FRONTEND: ${{ needs.publish.outputs.frontend_digest }}
+          IMAGES: ${{ needs.publish.outputs.images }}
         run: |
-          for digest in "$BACKEND" "$FRONTEND"; do
-            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
-          done
-          images="registry.offkai.tech/schej/schej-backend@$BACKEND
-          registry.offkai.tech/schej/schej-frontend@$FRONTEND"
           gh workflow run deploy-app.yml --repo OffKai/proxmox-infrastructure --ref main \
-            -f app=schej -f commit_sha="$GITHUB_SHA" -f images="$images"
+            -f commit_sha="$GITHUB_SHA" -f images="$IMAGES"

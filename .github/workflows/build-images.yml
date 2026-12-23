@@ -3,10 +3,8 @@ name: Build Timeful images
 on:
   workflow_call:
     outputs:
-      backend_digest:
-        value: ${{ jobs.build.outputs.backend_digest }}
-      frontend_digest:
-        value: ${{ jobs.build.outputs.frontend_digest }}
+      images:
+        value: ${{ jobs.build.outputs.images }}
     secrets:
       ZOT_USERNAME:
         required: false
@@ -26,8 +24,9 @@ jobs:
     environment: ${{ inputs.push && 'zot' || '' }}
     runs-on: ubuntu-latest
     outputs:
-      backend_digest: ${{ steps.backend.outputs.digest }}
-      frontend_digest: ${{ steps.frontend.outputs.digest }}
+      images: |-
+        ${{ env.BACKEND_IMAGE }}@${{ steps.backend.outputs.digest }}
+        ${{ env.FRONTEND_IMAGE }}@${{ steps.frontend.outputs.digest }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -220,12 +220,14 @@ The job exits when GitHub accepts the request. Check `deploy/schej/manifest`
 on the source commit for the Git update and Argo CD for rollout health.
 
 Install a dedicated GitHub App with Actions write on the infrastructure repo
-only. This permission can trigger other workflows too. Match its bot login
-to the receiver allowlist. Restrict both production environments to main.
+only. This permission can trigger other workflows too. Restrict both
+production environments to main. Use a separate dispatch App per target.
 
 - In infrastructure, allow the workflow to push main and set production
   secret `SOURCE_STATUS_TOKEN` with Contents read and Commit statuses write
-  on OffKai/timeful.
+  on OffKai/timeful. Set the production variable `DEPLOY_SOURCE_<bot_user_id>`
+  to `OffKai/timeful:schej`. Use the numeric GitHub user ID of the App's
+  bot account, distinct from the App and installation IDs.
 - In Timeful production, set variable `DEPLOY_APP_ID` and secret
   `DEPLOY_APP_PRIVATE_KEY`. Once the receiver is on main, set the Timeful
   repository variable `TIMEFUL_CD_ENABLED=true`. Unset it to pause dispatch.
