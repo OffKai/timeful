@@ -214,20 +214,22 @@ To use an external MongoDB instance:
 
 ### OffKai production releases
 
-After publishing both images on main, Timeful can dispatch `deploy-app.yml`
-in OffKai/proxmox-infrastructure with the source SHA and both image digests.
-The job exits when GitHub accepts the request. Check `deploy/schej/manifest`
-on the source commit for the Git update and Argo CD for rollout health.
+After publishing both images, the current main build sends `app=schej` and
+`version=<full commit SHA>` to the infrastructure workflow. The job finishes
+when GitHub accepts the request. Follow the job summary link for the manifest
+update and check Argo CD for rollout health.
 
-Install a dedicated GitHub App with Actions write on the infrastructure repo
-only. This permission can trigger other workflows too. Restrict both
-production environments to main. Use a separate dispatch App per target.
+1. Install the shared deployment GitHub App on OffKai/proxmox-infrastructure
+   with Actions write. Limit its organization secret `DEPLOY_APP_PRIVATE_KEY`
+   and variable `DEPLOY_APP_ID` to trusted publishing repos. Anyone with the
+   key can request any enabled target and trigger other infrastructure workflows.
+2. Restrict both production environments to main. In infrastructure, allow
+   workflow pushes to main, set repository variable `DEPLOY_BOT_ID` to the
+   App bot's numeric user ID, and include `schej` in the production environment
+   variable `DEPLOY_APPS` (one directory per line).
+3. Once the receiver is on main, set the Timeful repository variable
+   `TIMEFUL_CD_ENABLED=true`. Unset it to pause future requests.
 
-- In infrastructure, allow the workflow to push main and set production
-  secret `SOURCE_STATUS_TOKEN` with Contents read and Commit statuses write
-  on OffKai/timeful. Set the production variable `DEPLOY_SOURCE_<bot_user_id>`
-  to `OffKai/timeful:schej`. Use the numeric GitHub user ID of the App's
-  bot account, distinct from the App and installation IDs.
-- In Timeful production, set variable `DEPLOY_APP_ID` and secret
-  `DEPLOY_APP_PRIVATE_KEY`. Once the receiver is on main, set the Timeful
-  repository variable `TIMEFUL_CD_ENABLED=true`. Unset it to pause dispatch.
+Rollback by reverting the infrastructure release commit after pausing dispatch.
+Keep the SHA tags in Zot. Replacing a tag changes what a future pull retrieves
+and rerunning the same SHA does not trigger a new rollout.
