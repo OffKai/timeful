@@ -219,15 +219,20 @@ After publishing both images, the current main build sends `app=schej` and
 when GitHub accepts the request. Follow the job summary link for the manifest
 update and check Argo CD for rollout health.
 
-1. Install the shared deployment GitHub App on OffKai/proxmox-infrastructure
-   with Actions write. Limit its organization secret `DEPLOY_APP_PRIVATE_KEY`
-   and variable `DEPLOY_APP_ID` to trusted publishing repos. Anyone with the
-   key can request any enabled target and trigger other infrastructure workflows.
-2. Restrict both production environments to main. In infrastructure, allow
-   workflow pushes to main, set repository variable `DEPLOY_BOT_ID` to the
-   App bot's numeric user ID, and include `schej` in the production environment
-   variable `DEPLOY_APPS` (one directory per line).
-3. Once the receiver is on main, set the Timeful repository variable
+1. Create one private, organization-owned deployment GitHub App with Actions
+   write and install it on OffKai/proxmox-infrastructure. Anyone who can edit a
+   trusted workflow can act as the app and trigger other infrastructure
+   workflows.
+2. Add a workload federation policy to the App for repository
+   OffKai/timeful, workflow `.github/workflows/docker-publish.yml`, branch
+   `main`, events `push` and `workflow_dispatch`, and environment
+   `production`. Store the App's client ID as the Timeful repository variable
+   `DEPLOY_APP_CLIENT_ID`. No private key secret is needed. Each additional
+   publishing workflow needs its own policy (up to 10 per App).
+3. Restrict both production environments to main. In infrastructure, allow
+   workflow pushes to main. Deployment targets are any directory under
+   `k8s/apps` with a Kustomization that sets images.
+4. Once the receiver is on main, set the Timeful repository variable
    `TIMEFUL_CD_ENABLED=true`. Unset it to pause future requests.
 
 Rollback by reverting the infrastructure release commit after pausing dispatch.

@@ -30,13 +30,15 @@ jobs:
     if: github.ref == 'refs/heads/main' && vars.TIMEFUL_CD_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Mint infrastructure dispatch token
         id: dispatch
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3
         with:
-          app-id: ${{ vars.DEPLOY_APP_ID }}
-          private-key: ${{ secrets.DEPLOY_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.DEPLOY_APP_CLIENT_ID }}
           owner: OffKai
           repositories: proxmox-infrastructure
           permission-actions: write
